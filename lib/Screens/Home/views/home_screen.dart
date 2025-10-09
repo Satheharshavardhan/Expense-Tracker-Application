@@ -36,14 +36,6 @@ class HomeScreen extends StatelessWidget {
           width: 60,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            // gradient: LinearGradient(
-            //   colors: [
-            //     Theme.of(context).colorScheme.tertiary,
-            //     Theme.of(context).colorScheme.secondary,
-            //     Theme.of(context).colorScheme.primary,
-            //   ],
-            //   transform: const GradientRotation(pi / 4),
-            // ),
             gradient: AppGradients.main(context),
           ),
           child: const Icon(Icons.add),
