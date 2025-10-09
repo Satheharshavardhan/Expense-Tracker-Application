@@ -151,7 +151,7 @@ class MainScreen extends StatelessWidget {
             const SizedBox(height: 20),
             Expanded(
               child: ListView.builder(
-                itemCount: 3,
+                itemCount: 10,
                 itemBuilder: (context, index) {
                   return Padding(
                     padding: const EdgeInsets.only(bottom: 16),
@@ -167,17 +167,23 @@ class MainScreen extends StatelessWidget {
                           children: [
                             Row(
                               children: [
-                                Container(
-                                  width: 50,
-                                  height: 50,
-                                  decoration: BoxDecoration(
-                                    color: Colors.yellow.shade500,
-                                    shape: BoxShape.circle,
-                                  ),
+                                Stack(
+                                  alignment: Alignment.center,
+                                  children: [
+                                    Container(
+                                      width: 50,
+                                      height: 50,
+                                      decoration: BoxDecoration(
+                                        color: Colors.yellow.shade700,
+                                        shape: BoxShape.circle,
+                                      ),
+                                    ),
+                                    Icon(Icons.food_bank, color: Colors.white),
+                                  ],
                                 ),
                                 SizedBox(width: 12),
                                 Text(
-                                  'Food',
+                                  'Food $index',
                                   style: TextStyle(
                                     fontSize: 16,
                                     color: Theme.of(
