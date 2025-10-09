@@ -1,13 +1,13 @@
-var days = [
-  'Monday',
-  'Tuesday',
-  'Wednesday',
-  'Thursday',
-  'Friday',
-  'Saturday',
-  'Sunday',
-];
-
-String parseDate(int day) {
-  return days[day];
+String getTodayName() {
+  final now = DateTime.now();
+  const days = [
+    'Monday',
+    'Tuesday',
+    'Wednesday',
+    'Thursday',
+    'Friday',
+    'Saturday',
+    'Sunday'
+  ];
+  return days[now.weekday - 1];
 }

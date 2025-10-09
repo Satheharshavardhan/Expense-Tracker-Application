@@ -1,5 +1,6 @@
 import 'package:expense_tracking_application/Screens/Home/gradient.dart';
 import 'package:expense_tracking_application/Screens/Home/income_expense_tile.dart';
+import 'package:expense_tracking_application/data/data.dart';
 import 'package:flutter/material.dart';
 
 class MainScreen extends StatelessWidget {
@@ -151,7 +152,7 @@ class MainScreen extends StatelessWidget {
             const SizedBox(height: 20),
             Expanded(
               child: ListView.builder(
-                itemCount: 10,
+                itemCount: myTransactionsData.length,
                 itemBuilder: (context, index) {
                   return Padding(
                     padding: const EdgeInsets.only(bottom: 16),
@@ -174,16 +175,16 @@ class MainScreen extends StatelessWidget {
                                       width: 50,
                                       height: 50,
                                       decoration: BoxDecoration(
-                                        color: Colors.yellow.shade700,
+                                        color: Colors.grey,
                                         shape: BoxShape.circle,
                                       ),
                                     ),
-                                    Icon(Icons.food_bank, color: Colors.white),
+                                    myTransactionsData[index]['Icon'],
                                   ],
                                 ),
                                 SizedBox(width: 12),
                                 Text(
-                                  'Food $index',
+                                  myTransactionsData[index]['Name'],
                                   style: TextStyle(
                                     fontSize: 16,
                                     color: Theme.of(
@@ -197,7 +198,7 @@ class MainScreen extends StatelessWidget {
                             Column(
                               children: [
                                 Text(
-                                  '\u20B9 1000',
+                                  myTransactionsData[index]['Total Amount'],
                                   style: TextStyle(
                                     fontSize: 16,
                                     color: Theme.of(
@@ -207,7 +208,7 @@ class MainScreen extends StatelessWidget {
                                   ),
                                 ),
                                 Text(
-                                  'Today',
+                                  myTransactionsData[index]['Date'],
                                   style: TextStyle(
                                     fontSize: 16,
                                     color: Theme.of(
