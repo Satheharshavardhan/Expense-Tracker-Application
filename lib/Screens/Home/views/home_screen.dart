@@ -2,10 +2,19 @@
 
 import 'package:expense_tracking_application/Screens/Home/gradient.dart';
 import 'package:expense_tracking_application/Screens/Home/views/main_screen.dart';
+import 'package:expense_tracking_application/Screens/Home/views/stats_screen.dart';
 import 'package:flutter/material.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  var widgetList = [MainScreen(), StatsScreen()];
+  int screenNumber = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -14,6 +23,11 @@ class HomeScreen extends StatelessWidget {
       bottomNavigationBar: ClipRRect(
         borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
         child: BottomNavigationBar(
+          onTap: (value) {
+            setState(() {
+              screenNumber = value;
+            });
+          },
           showSelectedLabels: false,
           showUnselectedLabels: false,
           backgroundColor: Colors.white,
@@ -41,7 +55,7 @@ class HomeScreen extends StatelessWidget {
           child: const Icon(Icons.add),
         ),
       ),
-      body: const MainScreen(),
+      body: screenNumber == 0 ? widgetList[0] : widgetList[1],
     );
   }
 }
